@@ -1,0 +1,13 @@
+# Microsoft Office lock/temp files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# OS cruft
+.DS_Store
