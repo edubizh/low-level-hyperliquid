@@ -1,66 +1,53 @@
 # low-level-hyperliquid
 
 A research project for **Purdue CS 592-STB — Special Topics in Blockchains** (Fall 2026,
-Prof. Mahimna Kelkar) examining the **consensus and execution framework of Hyperliquid**:
-the custom, performance-optimized algorithms that let a fully on-chain order-book exchange
-run at near-centralized-exchange latency.
+Prof. Mahimna Kelkar). The report is a **deep study of Hyperliquid's HyperBFT consensus**,
+closing with how **HyperCore's execution state machine sits on top of it**.
 
-Hyperliquid is interesting precisely because it refuses the usual "general-purpose L1 +
-app deployed on top" split. It co-designs a bespoke BFT consensus (**HyperBFT**) with a
-purpose-built execution layer (**HyperCore**, plus a general **HyperEVM**) so that the
-whole stack is optimized end-to-end for one demanding workload: a central-limit order book
-(CLOB) for perpetuals and spot. This makes it a clean case study that fuses the two central
-threads of the course — *consensus* and *execution* — in a single real, production system.
+Hyperliquid is a large system — a custom L1 whose stack is optimized end-to-end to run a
+fully on-chain central-limit order book (CLOB) at near-centralized-exchange latency.
+Covering all of it (HyperEVM, bridging, the exchange product, tokenomics) is too much for a
+5–7 page report, so the scope is deliberately narrow:
 
-> **Status:** 🟡 Proposal stage. This repo currently scaffolds the project; the proposal
-> abstract and talk come first (see Timeline).
+1. **Primary focus — HyperBFT**, Hyperliquid's bespoke BFT consensus: learn it thoroughly.
+2. **Final section — the consensus → execution boundary**: how HyperCore's state machine
+   consumes HyperBFT's agreed ordering and evolves the on-chain state on top of it.
+
+> **Status:** 🟡 Proposal stage. This repo scaffolds the project; the ½-page abstract and
+> 5–7 min talk come first (see Timeline).
 
 ---
 
-## Why Hyperliquid
+## Primary focus: HyperBFT consensus
 
-The course treats consensus (BFT, PoW, PoS, DAG-based designs) and the execution layer
-(UTXO vs. account models, smart-contract platforms, fee mechanisms) as largely separable
-concerns. Hyperliquid is a counter-example worth dissecting:
+The bulk of the report. Questions to answer against primary sources:
 
-- **One consensus, one state, two execution environments.** HyperBFT orders transactions;
-  HyperCore executes the native order book / margin / liquidation logic; HyperEVM provides
-  general EVM smart contracts — all secured by the *same* consensus over a *shared* state.
-- **Latency as a first-class design constraint.** A CLOB needs CEX-like responsiveness, so
-  the consensus and execution paths are tuned for sub-second finality and high order
-  throughput rather than for general programmability alone.
-- **Real, adversarial, and economically live.** It is a mainnet system handling significant
-  volume, which makes its safety/liveness and MEV/ordering trade-offs concrete rather than
-  hypothetical.
+- **Lineage.** Where HyperBFT sits in the HotStuff → Jolteon / DiemBFT family — what it
+  inherits (pipelined, leader-based BFT with quorum certificates) and what it changes or
+  optimizes.
+- **Protocol mechanics.** View / round structure, leader rotation, vote aggregation into
+  quorum certificates (QCs), the commit rule (two-chain vs. three-chain), and pipelining.
+- **View synchronization.** The pacemaker, timeouts, and how the protocol stays live and
+  responsive across leader changes.
+- **Guarantees.** Safety and liveness arguments, fault tolerance (n ≥ 3f + 1), and the
+  network-timing model (partial synchrony).
+- **Performance.** How sub-second finality and high throughput are achieved in practice —
+  what in the design (and implementation) makes it fast.
 
-## Scope & research questions
+## Final section: HyperCore on top of HyperBFT
 
-Framed as either an **original analysis** or a **comprehensive survey** (the course allows
-both). Candidate questions to narrow during the proposal:
+Just enough execution to show how state sits on consensus — not a full HyperCore tour.
 
-**Consensus — HyperBFT**
-- Where does HyperBFT sit in the BFT family tree (HotStuff / Jolteon / DiemBFT lineage)?
-  What does it keep, drop, or optimize vs. the "textbook" versions the course covers?
-- How does it achieve its reported sub-second finality — pipelining, responsiveness,
-  leader rotation / pacemaker, quorum structure?
-- Safety and liveness assumptions, fault tolerance, and network-timing model (sync /
-  partial-sync / async).
+- What the execution state *is*: the on-chain order book (plus margin / liquidation logic)
+  modeled as a **deterministic state machine**.
+- The **ordering → state-transition boundary**: HyperBFT agrees on a totally-ordered log of
+  transactions; HyperCore applies them deterministically so every validator computes the
+  same next state. Why determinism is non-negotiable here.
+- How this layering compares to the UTXO / account-based execution models covered in class.
 
-**Execution — HyperCore & HyperEVM**
-- How is an on-chain order book modeled as a deterministic state machine? What is the state
-  object, and how does it differ from UTXO and plain account models discussed in lecture?
-- How do HyperCore and HyperEVM interoperate over shared state (precompiles / system
-  contracts / read–write bridges) without breaking determinism?
-- Fee/ordering/MEV considerations for a native CLOB vs. AMM-style DEXs.
-
-**Comparative framing**
-- Hyperliquid vs. course-covered designs (PBFT, DAG BFT e.g. Bullshark, Simplex; account
-  vs. UTXO execution) — what the co-design buys and what it costs (centralization,
-  complexity, generality).
-
-> Claims about specific algorithms, parameters, and performance numbers are **to be
-> verified against primary sources** (whitepaper / docs / source) during the research
-> phase — nothing here is asserted as final.
+> Specific algorithms, parameters, and performance numbers are **to be verified against
+> primary sources** (whitepaper / docs / source) during the research phase — nothing here
+> is asserted as final.
 
 ## Deliverables & timeline
 
@@ -76,7 +63,7 @@ low-level-hyperliquid/
 ├── README.md          # this file
 ├── abstract/          # ~½-page proposal abstract (+ drafts)
 ├── slides/            # 5–7 min proposal talk, later final presentation
-├── notes/             # reading notes, mechanism breakdowns, diagrams
+├── notes/             # HyperBFT mechanism breakdowns, diagrams, reading notes
 ├── references/        # primary sources: whitepaper, docs, code pointers
 └── report/            # 5–7 page final writeup
 ```
@@ -84,9 +71,9 @@ low-level-hyperliquid/
 ## References & resources (to gather)
 
 - Hyperliquid whitepaper / HyperBFT writeup
-- Hyperliquid docs (HyperCore, HyperEVM, consensus)
-- Relevant course readings for comparison: HotStuff/Jolteon, Bullshark, Simplex
-- (Links to be added as sources are collected in `references/`)
+- Hyperliquid docs (consensus, HyperCore)
+- Consensus lineage for comparison: HotStuff, Jolteon / DiemBFT
+- (Links added as sources are collected in `references/`)
 
 ---
 
