@@ -2,7 +2,7 @@
 
 **Eli Dubizh | CS592 Purdue Fall 2026**
 
-Hyperliquid is its own blockchain built to do one hard thing really well. It runs a full orderbook, completely on the blockchain, and it tries to feel as fast as a normal centralized exchange, with trades becoming final in under a second! That is tough, because most blockchains are built to run any kind of app, and that flexibility makes them too slow for a live exchange. Hyperliquid instead builds its whole stack to work together, and the piece that makes the speed possible in the first place, is its consensus layer, HyperBFT.
+Hyperliquid is its own blockchain built to do one hard thing really well. It runs a full orderbook, completely on the blockchain, and it tries to feel as fast as a normal centralized exchange, with trades becoming final in under a second! That is tough, because most blockchains are built to run any kind of app, and that flexibility makes them too slow for a live exchange. Hyperliquid instead builds its whole stack to work together, and the piece that makes the speed possible in the first place is its consensus layer, HyperBFT.
 
 My report is focused on purpose. Hyperliquid is a huge system, so I am leaving out the parts that are not really about consensus, like its smart contract layer, bridging, the trading product itself, and its token.
 
