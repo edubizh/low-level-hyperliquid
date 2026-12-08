@@ -93,3 +93,9 @@ https://github.com/hyperliquid-dex/node (files: Dockerfile, README, GPG public k
 **Dual-block architecture (HyperEVM)** · https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture
 - "The primary motivation behind the dual-block architecture is to decouple block speed and block size when allocating throughput improvements."
 - "Fast block duration is set to 1 seconds with a 3M gas limit. Slow block duration is set to 1 minute with a 30M gas limit."
+
+**Onboarding / rate limits** (from https://hyperliquid.gitbook.io/hyperliquid-docs/llms-full.txt, checked 2026-12-08)
+- "Trading on Hyperliquid is gas-free."
+- "The rate limiting logic allows 1 request per 1 USDC traded cumulatively since address inception. ... Each address starts with an initial buffer of 10000 requests."
+- "Cancels have cumulative limit `min(limit + 100000, limit * 2)` ... This way, hitting the address-based rate limit still allows open orders to be canceled."
+- "During high congestion, addresses are limited to use their previous day maker share percentage of the block space."
