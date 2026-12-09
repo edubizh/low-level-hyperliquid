@@ -1,0 +1,9 @@
+\section{Why Blockchains Take Longer}
+
+Every validator keeps a copy of the exchange. If they all run the same transactions in one agreed order, they all end up with identical balances and order books. So the job of consensus is to get the validators to agree on the order.
+
+The tricky part is that some validators might crash or lie. The rule from class is that if up to $f$ validators can be faulty, you need at least $3f+1$ validators in total and $2f+1$ votes to accept a block. For example, with 4 validators and 1 liar, you need 3 votes. Any two groups of 3 out of 4 share at least 2 validators, so at least one honest validator is in both groups. That validator will not vote for two conflicting blocks, so two different orders can never both be accepted.
+
+Hyperliquid does this with stake rather than counting validators. The docs say a quorum is any set of validators with more than two thirds of the total stake. The flip side is that if more than a third of the stake goes offline, the chain stops.
+
+PBFT, the protocol from Lecture 3, has every validator send messages to every other validator, so the message count grows fast as the network gets bigger. HotStuff has validators send their votes only to a leader, who bundles them into one certificate. Hyperliquid's docs call HyperBFT ``a variant of HotStuff consensus.''

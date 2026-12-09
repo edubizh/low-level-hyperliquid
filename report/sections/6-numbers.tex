@@ -1,0 +1,25 @@
+\section{Comparing the Numbers}
+
+The docs say that for a colocated client, an order gets a committed response in 0.2 seconds at the median and 0.9 seconds at the 99th percentile. Glassnode tested it through the API from AWS Tokyo and measured a median of 884 ms. These two numbers measure separate things, so both can be true. Table~\ref{tab:numbers} compares Hyperliquid with other venues.
+
+\begin{table}[H]
+\centering
+\caption{How long one order takes at each venue.}\label{tab:numbers}
+\begin{tabular}{lll}
+\toprule
+Venue & What is measured & Time \\
+\midrule
+Nasdaq & order round trip & under 40 µs \\
+Coinbase Derivatives & order round trip, median & under 50 µs \\
+Binance Futures & matching engine (2019) & 5 ms \\
+Hyperliquid (docs) & order to committed response, median & 0.2 s \\
+Hyperliquid (Glassnode) & order to fill, median & 0.88 s \\
+Solana & time to finality (target) & 0.15 s \\
+Ethereum & time to finality & 15 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By my math, Hyperliquid is 5,000 times slower than Nasdaq but 4,500 times faster than Ethereum. This is not a fully fair comparison, because Hyperliquid's number includes consensus and Nasdaq's does not.
+
+Quick blocks are not unique to Hyperliquid anymore, since Solana now targets 150 ms finality. I think Hyperliquid stands out more because the whole chain is designed for trading, with the order book, cancel ordering, and priority fees all part of it.

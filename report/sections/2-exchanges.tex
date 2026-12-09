@@ -1,0 +1,7 @@
+\section{How Exchanges Work}
+
+An exchange keeps an order book, which is a list of buy orders and a list of sell orders. A maker places an order and waits on the book. A taker trades immediately against an order that is already there. The exchange fills the best price first, and when two orders have equal prices, the one that came in earlier wins.
+
+This means speed matters, especially for makers. Say the price of BTC jumps on another exchange. A maker has an outdated quote on the book, so it sends a cancel. If a taker hits that quote before the cancel arrives, the maker trades at a bad price. This is called getting picked off, and when it keeps happening, makers stop offering good prices. On Ethereum, most trading uses automated market makers (AMMs), where a formula sets the price, so nobody has to keep updating quotes. Hyperliquid chose an order book, so its design centers on latency.
+
+At a centralized exchange, one computer decides who came in when, so putting orders in sequence is basically free. The delay mainly comes from the trip over the network. That is why traders rent space beside the exchange, which is called colocation. On a blockchain, ordering becomes the hard part, because many validators have to vote on it.

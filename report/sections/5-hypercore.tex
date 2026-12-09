@@ -1,0 +1,7 @@
+\section{HyperCore}
+
+HyperCore is the part of Hyperliquid that runs the exchange. The order book and margin system are part of the chain, not a smart contract, and trading does not cost gas. Orders are matched by price and then by time, like on Nasdaq. The docs say the chain handles around 200,000 orders per second, and that the limit is execution, not consensus.
+
+What I found interesting is how it orders actions inside each block. The consensus layer knows which actions are trades, and it sorts them into three groups: other actions, then cancels, then orders that can trade right away. Inside each group, actions stay in the order the block proposer gave them. Because cancels go before trades, a maker can pull a stale quote before a taker hits it. The docs say this protects makers so that users see tighter spreads. The stock exchange IEX does something similar with a 350 microsecond delay on incoming orders, but Hyperliquid puts it into consensus.
+
+Hyperliquid lets traders pay for speed on chain as well. Where Nasdaq traders pay for colocation, a trader on Hyperliquid can pay a priority fee to move an order up in line. The docs say each basis point of fee cuts approximately 45 ms off an order's latency. These fees are burned, and cancels go ahead of trades no matter what fee is paid.

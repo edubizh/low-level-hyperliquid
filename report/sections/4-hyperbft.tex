@@ -1,0 +1,11 @@
+\section{HyperBFT}
+
+HyperBFT is Hyperliquid's consensus protocol. From the docs and a post by cofounder Jeff Yan, I see four reasons for its speed.
+
+First, there is no fixed timer. Tendermint, which Hyperliquid used before, runs on a set clock. Jeff Yan says that with HyperBFT, ``Blocks are produced as quickly as a quorum of validators can communicate.'' The docs do not give an exact block time, but they mention 70 ms time buckets and roughly 90 minutes for 100,000 rounds, which comes out to 54 ms per round. So I estimate 50 to 70 ms per block.
+
+Second, voting is pipelined. In HotStuff, each block carries the votes for the block before it, so voting and making new blocks happen at once. The docs describe HyperBFT as pipelined and say a block is usually committed after 2 blocks, which is 0.1 to 0.15 seconds. This looks like Jolteon, a later version of HotStuff, but that is my guess since I cannot see the code.
+
+Third, ordering does not wait for execution. On Ethereum, a block has to be run before the next one can be made. Jeff Yan says ``Consensus does not block on execution.'' Validators agree on the order first, and running the transactions happens just after. This is safe because the result only depends on the order, so validators that agree on the order also agree on the result.
+
+Fourth, validators are kept in one area. Only the top 27 validators by stake are active. The node guide says to run the node in Tokyo for the lowest latency, and validators can vote to ``jail'' a validator that responds too slowly. A small set of validators in one region means votes come back sooner.

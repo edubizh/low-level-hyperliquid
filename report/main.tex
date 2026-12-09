@@ -1,0 +1,49 @@
+% Final report, CS 592 STB, Fall 2026.  Build:  cd report && tectonic main.tex  ->  main.pdf
+% Each section is its own file in sections/.
+% To add a graph later: put the file (png, jpg or pdf) in figures/ and write one line where it goes:
+%     \fig{my-graph.png}{What the reader should see in it.}
+% Optional width as a share of the page: \fig[0.6]{my-graph.png}{...}
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+% No hyphens when a word breaks at the end of a line.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+\graphicspath{{figures/}}
+\newcommand{\fig}[3][0.8]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{#2}
+  \caption{#3}
+  \end{figure}}
+
+\title{How Hyperliquid Gets Close to Exchange Speed,\\and What It Gives Up}
+\author{Eli Dubizh\\CS 592, Purdue University}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/1-introduction}
+\input{sections/2-exchanges}
+\input{sections/3-blockchains}
+\input{sections/4-hyperbft}
+\input{sections/5-hypercore}
+\input{sections/6-numbers}
+\input{sections/7-what-it-gives-up}
+\input{sections/8-conclusion}
+\newpage % Sources always start on their own page
+\input{sections/sources}
+
+\end{document}
