@@ -1,6 +1,6 @@
 # Official sources: exact quotes (checked 2026-12-06)
 
-Copied word for word from the live pages. Quote from this file, not from `notes/`.
+Copied word for word from the live pages.
 
 ## 1. Hyperliquid docs (GitBook)
 

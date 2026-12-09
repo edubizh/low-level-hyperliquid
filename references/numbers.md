@@ -3,7 +3,7 @@
 Each row says what the number measures. Only compare rows with the same label.
 Labels: RT = order round trip at the venue (co-located); ENG = matching engine only; E2E = send order → confirmed response; BLOCK = block or slot time; FINAL = time until a trade cannot be undone; TPUT = throughput.
 
-✔ = re-checked by hand on 2026-12-08 (live page or live API). Everything else came from a research pass with exact quotes; re-check it before it goes in the paper.
+✔ = re-checked by hand on 2026-12-08 (live page or live API). Rows without ✔ come from a research pass with exact quotes.
 
 ## Speed of one order
 | Venue | Number | Label | Source |

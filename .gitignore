@@ -1,13 +1,13 @@
-# Microsoft Office lock/temp files
+# OS and Office temp files
+.DS_Store
 ~$*
 
-# Python
-__pycache__/
-*.pyc
+# LaTeX build leftovers
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
 
-# Virtual environments
-.venv/
-venv/
-
-# OS cruft
-.DS_Store
+# Local planning notes (not part of the project)
+tasks/
