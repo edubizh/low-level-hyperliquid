@@ -1,0 +1,13 @@
+% Figure: 4 validators, any two groups of 3 overlap in 2 validators
+\begin{tikzpicture}[font=\small, v/.style={draw, circle, minimum size=0.9cm}]
+\node[v] (a) at (0,0) {A};
+\node[v] (b) at (2.2,0) {B};
+\node[v] (c) at (4.4,0) {C};
+\node[v] (d) at (6.6,0) {D};
+\draw[thick, rounded corners=10pt] (-0.75,-0.7) rectangle (5.15,0.7);
+\draw[thick, gray, rounded corners=12pt] (1.3,-0.95) rectangle (7.5,0.95);
+\node[above right] at (-0.75,0.7) {Group 1};
+\node[above left, gray!70!black] at (7.5,0.95) {Group 2};
+\node[below] at (6.6,-0.95) {might lie};
+\node[below] at (3.3,-0.95) {B and C are in both groups};
+\end{tikzpicture}

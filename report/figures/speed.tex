@@ -1,0 +1,25 @@
+% Figure: time for one order at each venue, dot plot on a log scale (numbers from references/numbers.md)
+\begin{tikzpicture}
+\begin{axis}[
+  xmode=log, scale only axis, width=0.58\linewidth, height=5cm,
+  xmin=1e-5, xmax=1e5,
+  xtick={1e-5,1e-3,1e-1,1e1,1e3},
+  xticklabels={10 µs, 1 ms, 0.1 s, 10 s, 1000 s},
+  minor xtick={}, xlabel={Time (log scale)},
+  ytick={1,2,3,4,5,6,7}, y dir=reverse, ymin=0.4, ymax=7.6,
+  yticklabels={Nasdaq, Coinbase Derivatives, Binance Futures, Solana (finality target), Hyperliquid (docs), Hyperliquid (Glassnode), Ethereum (finality)},
+  xmajorgrids, ymajorgrids, grid style={gray!20},
+  axis line style={gray!60}, tick style={gray!60}, tick label style={font=\small}, label style={font=\small},
+  clip=false,
+]
+\addplot[only marks, mark=*, mark size=2.4pt, gray!70!black] coordinates {(40e-6,1) (50e-6,2) (5e-3,3) (0.15,4) (900,7)};
+\addplot[only marks, mark=*, mark size=2.4pt, black] coordinates {(0.2,5) (0.88,6)};
+\node[right, font=\small] at (axis cs:40e-6,1) {under 40 µs};
+\node[right, font=\small] at (axis cs:50e-6,2) {under 50 µs};
+\node[right, font=\small] at (axis cs:5e-3,3) {5 ms};
+\node[right, font=\small] at (axis cs:0.15,4) {0.15 s};
+\node[right, font=\small] at (axis cs:0.2,5) {0.2 s};
+\node[right, font=\small] at (axis cs:0.88,6) {0.88 s};
+\node[right, font=\small] at (axis cs:900,7) {15 min};
+\end{axis}
+\end{tikzpicture}

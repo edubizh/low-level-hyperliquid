@@ -15,6 +15,9 @@
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning, decorations.pathreplacing}
 
 % No hyphens when a word breaks at the end of a line.
 \hyphenpenalty=10000
@@ -26,6 +29,12 @@
   \begin{figure}[H]\centering
   \includegraphics[width=#1\linewidth]{#2}
   \caption{#3}
+  \end{figure}}
+% \diagram{file}{caption}: a chart or diagram drawn in LaTeX, kept in figures/file.tex
+\newcommand{\diagram}[2]{%
+  \begin{figure}[H]\centering
+  \input{figures/#1}
+  \caption{#2}
   \end{figure}}
 
 \title{How Hyperliquid Gets Close to Exchange Speed,\\and What It Gives Up}

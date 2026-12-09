@@ -1,0 +1,11 @@
+% Figure: pipelining, each block carries the votes for the block before it
+\begin{tikzpicture}[font=\small,
+  blk/.style={draw, minimum width=2.9cm, minimum height=1.4cm, align=center}]
+\node[blk] (b1) at (0,0) {Block 1};
+\node[blk] (b2) at (3.7,0) {Block 2\\[2pt]{\footnotesize votes for block 1}};
+\node[blk] (b3) at (7.4,0) {Block 3\\[2pt]{\footnotesize votes for block 2}};
+\node[blk] (b4) at (11.1,0) {Block 4\\[2pt]{\footnotesize votes for block 3}};
+\draw[->] (b1) -- (b2); \draw[->] (b2) -- (b3); \draw[->] (b3) -- (b4);
+\draw[decorate, decoration={brace, mirror, amplitude=6pt}] ([yshift=-4pt]b1.south west) -- ([yshift=-4pt]b3.south east)
+  node[midway, below=8pt] {block 1 is final once block 3 carries the votes for block 2};
+\end{tikzpicture}

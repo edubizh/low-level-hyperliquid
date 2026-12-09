@@ -1,0 +1,13 @@
+% Figure: share of stake, Dec 8 2026 (numbers from references/numbers.md). 14 cm = 100% of stake.
+\begin{tikzpicture}[x=0.14cm, font=\small]
+\fill[gray!55] (0,0) rectangle (47.7,1.2);
+\fill[gray!15] (47.7,0) rectangle (100,1.2);
+\draw[gray!70!black] (0,0) rectangle (100,1.2);
+\draw[gray!70!black] (47.7,0) -- (47.7,1.2);
+\node at (23.85,0.6) {Hyper Foundation: 47.7\%};
+\node at (73.85,0.6) {All other validators: 52.3\%};
+\draw[thick] (33.33,1.2) -- (33.33,1.9) node[above, align=center] {one third:\\enough to halt};
+\draw[thick] (66.67,1.2) -- (66.67,1.9) node[above, align=center] {two thirds:\\enough to commit};
+\node[below] at (0,0) {0\%};
+\node[below] at (100,0) {100\%};
+\end{tikzpicture}
