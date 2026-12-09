@@ -4,7 +4,7 @@ HyperBFT is Hyperliquid's consensus protocol. From the docs and a post by cofoun
 
 First, there is no fixed timer. Tendermint, which Hyperliquid used before, runs on a set clock. Jeff Yan says that with HyperBFT, ``Blocks are produced as quickly as a quorum of validators can communicate.'' The docs do not give an exact block time, but they mention 70 ms time buckets and roughly 90 minutes for 100,000 rounds, which comes out to 54 ms per round. So I estimate 50 to 70 ms per block.
 
-Second, voting is pipelined. In HotStuff, each block carries the votes for the block before it, so voting and making new blocks happen at once. The docs describe HyperBFT as pipelined and say a block is usually committed after 2 blocks, which is 0.1 to 0.15 seconds. This looks like Jolteon, a later version of HotStuff, but that is my guess since I cannot see the code. Figure 2 shows the idea.
+Second, voting is pipelined. In HotStuff, each block carries the votes for the block before it, so voting and making new blocks happen at once. The docs describe HyperBFT as pipelined and say a block is usually committed after 2 blocks, which is 0.1 to 0.15 seconds. This looks like Jolteon, a later version of HotStuff, but that is my guess since I cannot see the code. Figure~\ref{fig:pipelining} shows the idea.
 
 \diagram{pipelining}{Pipelining as in HotStuff. The 2 block rule shown here is how I think HyperBFT commits, based on the docs.}
 

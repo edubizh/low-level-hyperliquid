@@ -2,7 +2,7 @@
 
 Every validator keeps a copy of the exchange. If they all run the same transactions in one agreed order, they all end up with identical balances and order books. So the job of consensus is to get the validators to agree on the order.
 
-The tricky part is that some validators might crash or lie. The rule from class is that if up to $f$ validators can be faulty, you need at least $3f+1$ validators in total and $2f+1$ votes to accept a block. For example, with 4 validators and 1 liar, you need 3 votes. Any two groups of 3 out of 4 share at least 2 validators, so at least one honest validator is in both groups. That validator will not vote for two conflicting blocks, so two different orders can never both be accepted. Figure 1 shows this.
+The tricky part is that some validators might crash or lie. The rule from class is that if up to $f$ validators can be faulty, you need at least $3f+1$ validators in total and $2f+1$ votes to accept a block. For example, with 4 validators and 1 liar, you need 3 votes. Any two groups of 3 out of 4 share at least 2 validators, so at least one honest validator is in both groups. That validator will not vote for two conflicting blocks, so two different orders can never both be accepted. Figure~\ref{fig:quorums} shows this.
 
 \diagram{quorums}{Four validators where one might lie. Any two groups of three share two validators, so at least one validator in both groups is honest.}
 

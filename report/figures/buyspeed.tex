@@ -1,0 +1,12 @@
+% Figure: Hyperliquid's two ways to buy speed (numbers from references/official-quotes.md, Priority fees page)
+\newcommand{\speedbox}[1]{\begin{minipage}[t][2.15cm][t]{6.2cm}#1\end{minipage}}
+\begin{tikzpicture}[font=\small, box/.style={draw, inner sep=8pt, anchor=north, fill=gray!8}]
+\node[box] at (0,0) {\speedbox{\textbf{Order priority fee}\\[4pt]
+  Pay to move an order up in line\\
+  About 45 ms sooner per basis point\\
+  Cancels still go first}};
+\node[box] at (7.6,0) {\speedbox{\textbf{Gossip priority auction}\\[4pt]
+  Bid to receive new data earlier\\
+  About 20 ms sooner per auction slot\\
+  3 auctions on a 3 minute cycle}};
+\end{tikzpicture}
